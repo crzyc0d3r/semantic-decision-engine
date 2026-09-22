@@ -1,0 +1,8 @@
+# The library itself uses only the standard library, so it stays importable
+# anywhere. These are what the walkthrough, benchmark and tests need.
+
+pytest>=8.0
+
+# Serving. Installed separately because it pulls CUDA wheels and is not needed
+# to import sdengine, run the tests, or read the code:
+#   pip install "sglang[all]>=0.4.6"

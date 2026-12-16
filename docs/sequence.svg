@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="964" height="812" viewBox="0 0 964 812" role="img" aria-labelledby="title description">
+  <title id="title">The benchmark starts the scoring and text generation lanes together and compares their results.</title>
+  <desc id="description">benchmark.run → scoring lane — start, wait at barrier. benchmark.run → generation lane — start, wait at barrier. released together, so both lanes see the same load. Repeat · 100 cases. scoring lane → SGLang server — POST /v1/score (1 forward pass). SGLang server → scoring lane — probabilities over options. generation lane → SGLang server — POST /v1/chat/completions (up to 32 tokens). SGLang server → generation lane — free text → parse → label (or retry). scoring lane → benchmark.run — latency, accuracy, calibration. generation lane → benchmark.run — latency, accuracy, unparsable count.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <rect x="1" y="1" width="962" height="810" rx="22" class="page"/>
+  <path class="edge dash" d="M133.25,79V790" style="color:var(--border)"/>
+  <path class="edge dash" d="M365.75,79V790" style="color:var(--border)"/>
+  <path class="edge dash" d="M598.25,79V790" style="color:var(--border)"/>
+  <path class="edge dash" d="M830.75,79V790" style="color:var(--border)"/>
+  <g class="ink"><rect class="node" x="25" y="22" width="216.5" height="57" rx="13"/><text x="133.25" y="56.5" class="main">benchmark.run</text></g>
+  <g class="ink"><rect class="node" x="257.5" y="22" width="216.5" height="57" rx="13"/><text x="365.75" y="56.5" class="main">scoring lane</text></g>
+  <g class="ink"><rect class="node" x="490" y="22" width="216.5" height="57" rx="13"/><text x="598.25" y="56.5" class="main">generation lane</text></g>
+  <g class="ink"><rect class="node" x="722.5" y="22" width="216.5" height="57" rx="13"/><text x="830.75" y="56.5" class="main">SGLang server</text></g>
+  <g class="blue"><rect fill="var(--bg)" x="159" y="103" width="181" height="29" rx="8"/><text x="249.5" y="123.1" class="badge">start, wait at barrier</text><path class="edge" d="M133.25,138H356.75"/><circle cx="133.25" cy="138" r="4.1" fill="currentColor"/><path class="arrow" d="M354.75,133v10l11 -5Z"/></g>
+  <g class="blue"><rect fill="var(--bg)" x="275.25" y="165" width="181" height="29" rx="8"/><text x="365.75" y="185.1" class="badge">start, wait at barrier</text><path class="edge" d="M133.25,200H589.25"/><circle cx="133.25" cy="200" r="4.1" fill="currentColor"/><path class="arrow" d="M587.25,195v10l11 -5Z"/></g>
+  <g class="violet"><rect class="node" x="37" y="227" width="890" height="66" rx="12"/><text x="482" y="254.1" class="badge">released together, so both</text><text x="482" y="277.1" class="badge">lanes see the same load</text></g>
+  <g class="violet"><rect class="node" x="37" y="312" width="890" height="43" rx="12"/><text x="482" y="339.1" class="badge">Repeat · 100 cases</text></g>
+  <g class="blue"><rect fill="var(--bg)" x="459.75" y="374" width="277" height="29" rx="8"/><text x="598.25" y="394.1" class="badge">POST /v1/score (1 forward pass)</text><path class="edge" d="M365.75,409H821.75"/><circle cx="365.75" cy="409" r="4.1" fill="currentColor"/><path class="arrow" d="M819.75,404v10l11 -5Z"/></g>
+  <g class="green"><rect fill="var(--bg)" x="483.25" y="436" width="230" height="29" rx="8"/><text x="598.25" y="456.1" class="badge">probabilities over options</text><path class="edge dash" d="M830.75,471H374.75"/><circle cx="830.75" cy="471" r="4.1" fill="currentColor"/><path class="arrow" d="M376.75,466v10l-11 -5Z"/></g>
+  <g class="blue"><rect fill="var(--bg)" x="577" y="498" width="275" height="50" rx="8"/><text x="714.5" y="518.1" class="badge">POST /v1/chat/completions (up</text><text x="714.5" y="539.1" class="badge">to 32 tokens)</text><path class="edge" d="M598.25,554H821.75"/><circle cx="598.25" cy="554" r="4.1" fill="currentColor"/><path class="arrow" d="M819.75,549v10l11 -5Z"/></g>
+  <g class="green"><rect fill="var(--bg)" x="589" y="581" width="251" height="50" rx="8"/><text x="714.5" y="601.1" class="badge">free text → parse → label (or</text><text x="714.5" y="622.1" class="badge">retry)</text><path class="edge dash" d="M830.75,637H607.25"/><circle cx="830.75" cy="637" r="4.1" fill="currentColor"/><path class="arrow" d="M609.25,632v10l-11 -5Z"/></g>
+  <g class="green"><rect fill="var(--bg)" x="122.5" y="676" width="254" height="29" rx="8"/><text x="249.5" y="696.1" class="badge">latency, accuracy, calibration</text><path class="edge dash" d="M365.75,711H142.25"/><circle cx="365.75" cy="711" r="4.1" fill="currentColor"/><path class="arrow" d="M144.25,706v10l-11 -5Z"/></g>
+  <g class="green"><rect fill="var(--bg)" x="211.25" y="738" width="309" height="29" rx="8"/><text x="365.75" y="758.1" class="badge">latency, accuracy, unparsable count</text><path class="edge dash" d="M598.25,773H142.25"/><circle cx="598.25" cy="773" r="4.1" fill="currentColor"/><path class="arrow" d="M144.25,768v10l-11 -5Z"/></g>
+</svg>

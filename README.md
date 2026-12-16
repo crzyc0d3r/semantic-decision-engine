@@ -1,4 +1,4 @@
-# semantic-decision-engine
+# Semantic decision engine
 
 A decision engine that answers classification-style questions in **one forward
 pass**, by reading a handful of logits instead of generating text.
@@ -61,61 +61,11 @@ options**, not the top probability. `0.52` looks decisive until you notice the
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    subgraph app["Your application"]
-        S["State<br/>(text or JSON)"]
-        Q["Questions<br/>Choice · Scale · Boolean"]
-    end
-
-    S --> R[DecisionRequest]
-    Q --> R
-    R --> E["DecisionEngine.decide()<br/>questions run concurrently"]
-
-    E --> P["schema.render()<br/>prompt ending at 'Label:'"]
-    E --> L["labels.plan_labels()<br/>letter → token id<br/>single-token check"]
-
-    P --> C["ScoringClient"]
-    L --> C
-
-    subgraph server["SGLang server :30000"]
-        TK["/tokenize"]
-        SC["/v1/score<br/>one forward pass<br/>softmax over label_token_ids"]
-    end
-
-    L -.->|validate once| TK
-    C --> SC
-    SC -->|"scores [0.68, 0.31, 0.01]"| A
-
-    A["Answer<br/>choice · probabilities<br/>confidence = p1 − p2"] --> G{"confidence ≥ threshold?"}
-    G -->|yes| AUTO[Automated branch]
-    G -->|no| HUMAN[Human review]
-
-    A -.->|labelled outcomes| CAL["calibration_table()<br/>accuracy vs confidence<br/>→ sets the threshold"]
-    CAL -.-> G
-```
+![Semantic decision engine · Architecture and data flow](docs/architecture.svg)
 
 The comparison the benchmark runs:
 
-```mermaid
-sequenceDiagram
-    participant B as benchmark.run
-    participant W1 as scoring lane
-    participant W2 as generation lane
-    participant S as SGLang server
-
-    B->>W1: start, wait at barrier
-    B->>W2: start, wait at barrier
-    Note over W1,W2: released together, so both<br/>lanes see the same load
-    loop 100 cases
-        W1->>S: POST /v1/score (1 forward pass)
-        S-->>W1: probabilities over options
-        W2->>S: POST /v1/chat/completions (up to 32 tokens)
-        S-->>W2: free text → parse → label (or retry)
-    end
-    W1-->>B: latency, accuracy, calibration
-    W2-->>B: latency, accuracy, unparsable count
-```
+![The benchmark starts the scoring and text generation lanes together and compares their results.](docs/sequence.svg)
 
 ## Code map
 
@@ -141,7 +91,7 @@ different scoring backend is the only change needed to move off SGLang.
 **1. Start a server.** The scoring endpoint is what does the work.
 
 ```bash
-pip install "sglang[all]>=0.4.6"
+python -m pip install "sglang[all]>=0.4.6"
 python -m sglang.launch_server \
   --model-path Qwen/Qwen2.5-0.5B-Instruct \
   --host 127.0.0.1 --port 30000
@@ -154,7 +104,7 @@ for the benchmark.
 **2. Run one decision** (second terminal):
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 python decide.py --show-prompt
 ```
 
